@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ナースのお仕事筋肉ヒーロー診断！</title>
+<style>
+:root{--pink:#e879a5;--pink-dark:#bd4e7c;--pale:#fff1f6;--ink:#44343b;--muted:#806e76;--line:#f1d6e1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#fff8fb;color:var(--ink);font-family:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.75}
+.wrap{max-width:920px;margin:auto;padding:22px 16px 60px}.hero{text-align:center;padding:32px 18px 26px;background:linear-gradient(135deg,#ffe5ef,#fff7fa);border:1px solid var(--line);border-radius:24px}
+.eyebrow{color:var(--pink-dark);font-weight:800;letter-spacing:.12em;font-size:.82rem}.hero h1{font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.35;margin:10px 0;color:#9e3f68}.hero p{margin:10px auto 0;max-width:650px}
+h2{font-size:1.45rem;color:#a6426e;margin:34px 0 12px}h3{font-size:1.08rem;margin:0 0 10px;color:#9e3f68}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 5px 18px #b65c7910}
+.axis{padding:17px 0;border-top:1px solid #f5e5eb}.axis:first-of-type{border-top:0}.axis h3{margin-bottom:8px}
+.q{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;cursor:pointer}.q:hover{background:#fff5f8}.q input{accent-color:var(--pink-dark);width:18px;height:18px;margin-top:5px;flex:none}
+.progress{height:9px;background:#f7e4ec;border-radius:99px;overflow:hidden;margin:12px 0}.progress>div{height:100%;width:0;background:var(--pink);transition:width .2s}
+.small{font-size:.88rem;color:var(--muted)}button,.button{border:0;border-radius:999px;padding:12px 22px;background:var(--pink-dark);color:white;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.button:hover{filter:brightness(.96)}button.secondary{background:#f8e7ee;color:#984265}.actions{text-align:center;margin:22px 0}.hidden{display:none!important}
+.result-head{text-align:center;background:linear-gradient(140deg,#ffe6f0,#fff);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.avatar{width:112px;height:112px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;overflow:hidden;background:var(--avatar-bg,#ffe1ec);border:5px solid white;box-shadow:0 3px 15px #7c365322}.avatar svg{width:100%;height:100%;display:block}.hero-card .avatar svg{width:100%;height:100%}
+.type-title{font-size:1.7rem;color:#a6426e;font-weight:900;margin:5px 0}.tag{display:inline-block;background:#fff0f6;color:#a6426e;padding:3px 11px;border-radius:999px;font-size:.8rem;font-weight:700;margin:3px}
+.result-block{margin-top:18px}.result-block h3{border-bottom:2px solid #f8dce7;padding-bottom:6px}
+.training-list{padding-left:1.25em;margin:6px 0}.training-list li{margin:5px 0}.axis-list{padding-left:1.25em;margin:8px 0}.axis-list li{margin:8px 0;line-height:1.6}.hero-desc{white-space:pre-line;line-height:1.8}
+.instagram{margin-top:18px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#fff0f6,#fff8fb);border:1px solid #f1ccdc;text-align:center}
+.instagram p{margin:4px 0 12px}.instagram .button{background:#bd4e7c}
+.book{margin-top:30px}.book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.hero-card{border:1px solid var(--line);background:white;border-radius:16px;padding:14px;text-align:center;cursor:pointer;transition:.15s;display:block;width:100%;color:inherit}
+.hero-card:hover{transform:translateY(-2px);box-shadow:0 7px 18px #a34d7018;border-color:#e9a9c2}
+.hero-card .avatar{width:76px;height:76px;font-size:2.45rem;margin-bottom:6px}.hero-card strong{display:block;color:#9e3f68}.hero-card span{font-size:.82rem;color:var(--muted)}
+.detail-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.detail-top .avatar{margin:0;flex:none}.back{margin-bottom:16px}
+.note{font-size:.83rem;color:var(--muted);background:#fff8fb;padding:12px 14px;border-radius:12px}
+footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:30px}
+@media(max-width:560px){.wrap{padding:12px 12px 40px}.panel{padding:15px}.hero{padding:25px 14px}.type-title{font-size:1.4rem}}
+.tie-page{max-width:760px;margin:0 auto}.tie-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}.tie-card h3{margin:0 0 12px}.tie-choice{display:flex;align-items:center;gap:10px;border:1px solid #eadde3;border-radius:12px;padding:13px;margin:9px 0;cursor:pointer;background:#fff}.tie-choice:has(input:checked){border:2px solid #d95b8b;background:#fff3f8}.tie-choice input{accent-color:#d95b8b;width:18px;height:18px;flex:none}.tie-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">NURSE × MUSCLE HERO</div>
+<h1>あなたは何タイプ？<br>ナースのお仕事筋肉ヒーロー診断！</h1>
+<p>毎日の仕事のクセから、あなたの得意な動きをチェック！記録、物品補充、患者さんのケア……何気ない看護業務の中に、あなたの筋肉の使い方のヒントが隠れているかも？</p>
+<p><strong>24個の質問に答えて、あなたの筋肉ヒーロータイプを診断してみよう！</strong></p>
+</header>
+
+<main id="quizView">
+<h2>まずはチェックしてみよう！</h2>
+<p>普段の仕事を思い浮かべながら、当てはまる項目にチェックを入れてください。</p>
+<div class="panel">
+<div><strong id="progressText">0 / 24 項目チェック済み</strong><div class="progress"><div id="progressBar"></div></div></div>
+<form id="quizForm">
+<div class="axis"><h3>A：腕の使い方</h3>
+<label class="q"><input type="checkbox" name="A" value="0">高い位置にある物品を扱うことが多い</label>
+<label class="q"><input type="checkbox" name="A" value="1">ワゴンや物品を手前に引き寄せることが多い</label>
+<label class="q"><input type="checkbox" name="A" value="0">記録や処置など、手元で腕を使う作業が多い</label>
+<label class="q"><input type="checkbox" name="A" value="1">患者さんのケア中、手元に物を引き寄せることが多い</label>
+<label class="q"><input type="checkbox" name="A" value="0">患者さんのケア中、手を伸ばして作業することが多い</label>
+<label class="q"><input type="checkbox" name="A" value="1">ベッド周りの準備や片付けで、物を手前に引くことが多い</label>
+</div>
+<div class="axis"><h3>B：力の使い方</h3>
+<label class="q"><input type="checkbox" name="B" value="1">物品や器具を手前に引く作業が多い</label>
+<label class="q"><input type="checkbox" name="B" value="0">物品の準備や処置で、手で押す作業が多い</label>
+<label class="q"><input type="checkbox" name="B" value="1">ベッド周りの作業で、腕を使って引くことが多い</label>
+<label class="q"><input type="checkbox" name="B" value="0">ベッド周りの環境を整える際に、物を押すことが多い</label>
+<label class="q"><input type="checkbox" name="B" value="1">患者さんのケアで、腕を使って引き寄せる動作が多い</label>
+<label class="q"><input type="checkbox" name="B" value="0">患者さんの移動や介助で、押す動作をすることが多い</label>
+</div>
+<div class="axis"><h3>C：下半身の使い方</h3>
+<label class="q"><input type="checkbox" name="C" value="1">病棟内を歩いて移動することが多い</label>
+<label class="q"><input type="checkbox" name="C" value="0">低い位置にある物品を扱うことが多い</label>
+<label class="q"><input type="checkbox" name="C" value="1">状況に合わせて立ち位置を変えることが多い</label>
+<label class="q"><input type="checkbox" name="C" value="0">物品や荷物を持ち上げることが多い</label>
+<label class="q"><input type="checkbox" name="C" value="0">ベッドサイドで立ったり、しゃがんだりすることが多い</label>
+<label class="q"><input type="checkbox" name="C" value="1">患者さんの歩行や移乗をサポートすることが多い</label>
+</div>
+<div class="axis"><h3>D：身体の使い方</h3>
+<label class="q"><input type="checkbox" name="D" value="1">ベッドサイドで身体の向きを変えながら作業することが多い</label>
+<label class="q"><input type="checkbox" name="D" value="0">ケア中、身体のバランスを保ちながら作業することが多い</label>
+<label class="q"><input type="checkbox" name="D" value="1">患者さんのケア中に、左右に向きを変えることが多い</label>
+<label class="q"><input type="checkbox" name="D" value="0">ベッドサイドで身体を支えながら作業することが多い</label>
+<label class="q"><input type="checkbox" name="D" value="1">体位変換や移乗で、身体の向きや姿勢を調整することが多い</label>
+<label class="q"><input type="checkbox" name="D" value="0">患者さんの移動や介助で、安定した姿勢を意識することが多い</label>
+</div>
+</form>
+<p class="note">※各グループでチェック数が多い方の動きを選びます。同数になったグループは、次の画面で仕事中の動きに近いものを選んでください。</p>
+<div class="actions" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap"><button type="button" id="diagnoseBtn">診断する！</button><button type="button" class="secondary" id="resetBtn">↻ リセット</button></div>
+</div>
+</main>
+
+
+<section id="tieBreakView" class="hidden">
+  <div class="actions" style="text-align:left"><button type="button" class="secondary" id="backFromTie">← 質問に戻る</button></div>
+  <div class="panel tie-page">
+    <h2>あと少しで診断完了！</h2>
+    <p>同じ数になった項目があります。それぞれ、より自分に近いと思う動きを1つ選んでください。</p>
+    <div id="tieQuestions"></div>
+    <div class="tie-actions"><button type="button" id="finishTie" disabled>選択して診断結果を見る！</button></div>
+    <p class="small">※同数になった項目だけ表示しています。選んだタイプを最終結果に反映します。</p>
+  </div>
+</section>
+
+<section id="resultView" class="hidden">
+<div class="actions" style="text-align:left"><button class="secondary" id="backQuiz">← 質問に戻る</button></div>
+<div id="resultContent"></div>
+<section class="book" id="heroBook">
+<h2>ヒーロー図鑑</h2>
+<p>ほかのヒーローも見てみよう！気になるヒーローをクリックすると、詳しいページに移動できます。</p>
+<div class="book-grid" id="heroGrid"></div>
+</section>
+</section>
+
+<section id="detailView" class="hidden">
+<div class="actions" style="text-align:left"><button class="secondary" id="backToResult">← 診断結果・ヒーロー図鑑に戻る</button></div>
+<div id="detailContent"></div>
+</section>
+<footer>※この診断は日常業務で多い動作の傾向を知るためのものです。筋力や看護技術、患者さんの介助能力を評価するものではありません。患者さんの移動・移乗などは、施設の手順や適切な介助方法を優先してください。</footer>
+</div>
+
+<script>
+const insta='https://www.instagram.com/smkrn_medica/';
+const heroes=[
+{name:'パワフルリーダーヒーロー',emoji:'🦸‍♀️',color:'#ffe0ec',desc:`必要なところへ手を伸ばし、押し出す動きで力を発揮するタイプ。
+下半身をどっしり安定させ、落ち着いて作業に取り組む傾向があります。
+身体の軸を意識しながら、周囲を支える場面で頼もしさを発揮。
+力強さと安定感をあわせ持つ、頼れるリーダーです。`,muscles:'三角筋・僧帽筋、大胸筋、上腕三頭筋、大殿筋、大腿四頭筋、腹筋群',train:['リーチ・オーバーヘッドプレス（第3章⑦）','スローシーテッドスクワット（第3章⑤）','ナロープッシュアップ（第4章⑨）','360°ブレーシング（第4章⑧）']},
+{name:'アクティブヒーロー',emoji:'⚡',color:'#fff0b8',desc:`必要なところへ手を伸ばし、押し出す動きで力を発揮するタイプ。
+状況に合わせて身体の向きを変え、フットワークよく対応します。
+動きながらも必要な力をしっかり使える、行動力が持ち味。
+変化のある場面でも、自分から動いて対応するヒーローです。`,muscles:'三角筋・僧帽筋、大胸筋、上腕三頭筋、大殿筋、大腿四頭筋、腹斜筋',train:['リーチ・オーバーヘッドプレス（第3章⑦）','シーツ・チェストプレス（第3章⑭）','カーテン・クローズドツイスト（第3章⑰）','サイドランジ（第4章⑧）']},
+{name:'スピードスターヒーロー',emoji:'🌟',color:'#e2f4ff',desc:`手を伸ばして作業し、押し出す動きで力を発揮するタイプ。
+軽やかに移動しながら、テキパキと次の動作へ切り替えます。
+動きの多い場面でも、フットワークの軽さが持ち味。
+テンポよく動きながら、周囲の状況に合わせて対応します。`,muscles:'三角筋・僧帽筋、大胸筋、上腕三頭筋、中殿筋、大殿筋、体幹',train:['ボトルフロントレイズ（第3章⑪）','ウォールチェストプレス（第4章④）','バンドサイドステップ（第4章①）','360°ブレーシング（第4章⑧）']},
+{name:'キラキラアクションヒーロー',emoji:'💫',color:'#f0e5ff',desc:`手を伸ばして作業し、押し出す動きで力を発揮するタイプ。
+身体の向きを変えながら、軽やかに動くことが得意。
+いろいろな方向へ動く場面で、行動力を発揮します。
+変化に合わせて動きを切り替える、アクション派のヒーローです。`,muscles:'三角筋・僧帽筋、大胸筋、上腕三頭筋、中殿筋、腹斜筋',train:['リーチ・オーバーヘッドプレス（第3章⑦）','カーテン・クローズドツイスト（第3章⑰）','サイドランジ（第4章⑧）','ウォールチェストプレス（第4章④）']},
+{name:'あんしんガードヒーロー',emoji:'🛡️',color:'#e4f4e8',desc:`必要なところへ手を伸ばし、引き込む動きで力を使うタイプ。
+下半身を安定させ、落ち着いた姿勢で作業する傾向があります。
+周囲をよく見ながら、丁寧に支えることが持ち味。
+安定感を大切にし、着実に役割を果たすサポート派です。`,muscles:'三角筋・僧帽筋、広背筋、大円筋、大殿筋、大腿四頭筋、腹筋群',train:['リーチ・オーバーヘッドプレス（第3章⑦）','ワゴン・ローイング（第3章⑧）','リネン・ゴブレットスクワット（第3章⑨）','タオル・ラットプルダウン（第4章⑩）']},
+{name:'しっかりサポートヒーロー',emoji:'🤝',color:'#e2f2f5',desc:`必要なところへ手を伸ばし、引き込む動きで力を使うタイプ。
+身体の向きを変えながら、相手や状況に合わせて対応します。
+動作を工夫しながら、丁寧にサポートするのが得意。
+柔軟さと気配りを生かして、周囲を支えるヒーローです。`,muscles:'三角筋・僧帽筋、広背筋、大円筋、大殿筋、大腿四頭筋、腹斜筋',train:['ワゴン・ローイング（第3章⑧）','カーテン・クローズドツイスト（第3章⑰）','ゴブレットスクワット（第4章⑥）','サイドプランク（第4章⑩）']},
+{name:'しなやかヒーロー',emoji:'🦋',color:'#fce6f4',desc:`手を伸ばして作業し、引き込む動きで力を使うタイプ。
+軽やかに移動しながら、姿勢を整えることを意識します。
+動きやすさと安定感のバランスが持ち味。
+状況に応じて無理なく動きを調整する、しなやかなタイプです。`,muscles:'三角筋・僧帽筋、広背筋、大円筋、中殿筋、大殿筋、体幹',train:['ボトルフロントレイズ（第3章⑪）','バンドサイドステップ（第4章①）','タオル・ローイング（第4章②）','360°ブレーシング（第4章⑧）']},
+{name:'ひらめきヒーロー',emoji:'💡',color:'#fff4d9',desc:`手を伸ばして作業し、引き込む動きで力を使うタイプ。
+身体の向きを変えながら、軽やかに動くことが得意。
+周囲の変化に気づき、動きを切り替える柔軟さがあります。
+ひらめきとフットワークを生かして対応するヒーローです。`,muscles:'三角筋・僧帽筋、広背筋、大円筋、中殿筋、腹斜筋',train:['ベッドハンドル・クランク回し（第3章⑫）','カーテン・クローズドツイスト（第3章⑰）','サイドランジ（第4章⑧）','タオル・ラットプルダウン（第4章⑩）']},
+{name:'どっしりパワーヒーロー',emoji:'💪',color:'#ffe9d6',desc:`腕を引き寄せる動きと、押し出す動きの両方を使うタイプ。
+下半身をどっしり安定させ、力を発揮する傾向があります。
+姿勢を整えながら、落ち着いて作業を進めるのが持ち味。
+パワフルさと安定感をあわせ持つ、頼もしいヒーローです。`,muscles:'広背筋、大円筋、大胸筋、上腕三頭筋、大殿筋、大腿四頭筋、腹筋群',train:['シーツ・プルローイング（第3章⑬）','シーツ・チェストプレス（第3章⑭）','リネン・ゴブレットスクワット（第3章⑨）','ウォール・ヒップヒンジ（第4章③）']},
+{name:'頼れるケアヒーロー',emoji:'❤️',color:'#ffe2e2',desc:`腕を引き寄せる動きと、押し出す動きの両方を使うタイプ。
+下半身を安定させながら、身体の向きを変えて対応します。
+力強さだけでなく、状況に応じた動きの調整も得意。
+周囲を見ながら支える、頼れるサポートヒーローです。`,muscles:'広背筋、大円筋、大胸筋、上腕三頭筋、大殿筋、大腿四頭筋、腹斜筋',train:['シーツ・プルローイング（第3章⑬）','シーツ・チェストプレス（第3章⑭）','カーテン・クローズドツイスト（第3章⑰）','サイドランジ（第4章⑧）']},
+{name:'バランス名人ヒーロー',emoji:'⚖️',color:'#e8eaff',desc:`腕を引き寄せる動きと、押し出す動きをバランスよく使うタイプ。
+下半身を安定させ、姿勢を整えることを大切にします。
+力の使い分けと身体の安定感が持ち味。
+落ち着いた動きで、さまざまな場面を支えるヒーローです。`,muscles:'広背筋、大円筋、大胸筋、上腕三頭筋、中殿筋、大殿筋、体幹',train:['ワゴン・ローイング（第3章⑧）','ウォールチェストプレス（第4章④）','バンドサイドステップ（第4章①）','360°ブレーシング（第4章⑧）']},
+{name:'フットワークヒーロー',emoji:'👟',color:'#e0f6f1',desc:`腕を引き寄せる動きと、押し出す動きの両方を使うタイプ。
+軽やかに移動しながら、身体の向きを変えて対応します。
+動きの切り替えが得意で、機動力を発揮する傾向があります。
+さまざまな場面を軽快に動き回る、アクティブなヒーローです。`,muscles:'広背筋、大円筋、大胸筋、上腕三頭筋、中殿筋、腹斜筋',train:['ドア・ワンハンドローイング（第3章⑮）','カーテン・クローズドツイスト（第3章⑰）','サイドランジ（第4章⑧）','ウォールチェストプレス（第4章④）']},
+{name:'がっちりサポートヒーロー',emoji:'🧱',color:'#f3eadf',desc:`腕を引き寄せる動きで力を使い、下半身をどっしり安定させるタイプ。
+姿勢を整えながら、落ち着いて作業を進める傾向があります。
+しっかり構えて支えることが持ち味。
+安定感を生かして周囲をサポートする、頼もしいヒーローです。`,muscles:'広背筋、大円筋、上腕二頭筋、大殿筋、大腿四頭筋、腹筋群',train:['ワゴン・ローイング（第3章⑧）','シリンダー・ドロワーローイング（第3章⑩）','リネン・ゴブレットスクワット（第3章⑨）','タオル・ローイング（第4章②）']},
+{name:'パワーガードヒーロー',emoji:'🔰',color:'#e6f0ff',desc:`腕を引き寄せる動きで力を使い、下半身をどっしり安定させるタイプ。
+身体の向きを変えながら、状況に合わせて動きます。
+力強さと動きの調整力をあわせ持つのが特徴。
+安定感を土台に、周囲を支えるヒーローです。`,muscles:'広背筋、大円筋、上腕二頭筋、大殿筋、大腿四頭筋、腹斜筋',train:['シーツ・プルローイング（第3章⑬）','カーテン・クローズドツイスト（第3章⑰）','リネン・ゴブレットスクワット（第3章⑨）','サイドプランク（第4章⑩）']},
+{name:'コツコツサポートヒーロー',emoji:'🌱',color:'#e9f5dc',desc:`腕を引き寄せる動きで力を使い、軽やかに移動するタイプ。
+姿勢を整えながら、着実に作業を進める傾向があります。
+フットワークの軽さと安定感のバランスが持ち味。
+一つひとつ丁寧に取り組み、周囲を支えるヒーローです。`,muscles:'広背筋、大円筋、上腕二頭筋、中殿筋、大殿筋、内転筋、体幹',train:['オープナー・ローイング（第3章⑲）','ドレーン・サイドスクワット（第3章⑱）','バンドサイドステップ（第4章①）','タオル・ローイング（第4章②）']},
+{name:'マルチアクションヒーロー',emoji:'🎯',color:'#f0e4ff',desc:`腕を引き寄せる動きで力を使い、軽やかに移動するタイプ。
+身体の向きを変えながら、さまざまな場面に対応します。
+動きの切り替えが得意で、柔軟な対応力が持ち味。
+いろいろな役割をこなす、マルチなヒーローです。`,muscles:'広背筋、大円筋、上腕二頭筋、中殿筋、大殿筋、腹斜筋、体幹',train:['ベッドハンドル・クランク回し（第3章⑫）','カーテン・クローズドツイスト（第3章⑰）','ウォーキング・ランジ（第3章㉔）','サイドランジ（第4章⑧）']}
+];
+const axes={A:['とどける','ひきよせる'],B:['おしだす','ひきこむ'],C:['どっしり支える','軽やかに動く'],D:['姿勢を整える','向きを変える']};
+const labels={A:['腕の使い方'],B:['力の使い方'],C:['下半身の使い方'],D:['身体の使い方']};
+let currentHero=0,lastHero=0;
+const $=id=>document.getElementById(id);
+let pendingBits={},pendingCounts={},tieAxes=[];
+function updateProgress(){
+ const n=document.querySelectorAll('#quizForm input:checked').length;
+ $('progressText').textContent=`${n} / 24 項目チェック済み`;
+ $('progressBar').style.width=(n/24*100)+'%';
+}
+document.querySelectorAll('#quizForm input').forEach(x=>x.addEventListener('change',updateProgress));
+function nurseArt(i){
+ const palettes=[['#f7a7c4','#d95b8b'],['#ffd16b','#d9822b'],['#91c9f3','#397fb5'],['#c5a5f4','#8055bd'],['#9bd6c0','#3c9278'],['#9dc8ee','#477fb0'],['#e9a9cf','#b45c91'],['#f4d47c','#b48a28'],['#f2b28a','#b86b45'],['#f29bb6','#c44c78'],['#a7c8a1','#568a59'],['#8bcfd0','#438f94'],['#e8b78d','#a66c42'],['#b8a7e8','#7461aa'],['#b7d78b','#6f9840'],['#efa6bf','#bd567d']];
+ const [accent,deep]=palettes[i%palettes.length];
+ const props=['✦','⚡','★','✧','盾','♡','❀','💡','✦','♡','◇','➤','▣','✧','✿','★'];
+ const prop=props[i%props.length];
+ return `<svg viewBox="0 0 120 120" role="img" aria-label="${heroes[i].name}の看護師ヒーローイラスト"><circle cx="60" cy="60" r="58" fill="${accent}" opacity=".22"/><path d="M27 113 Q29 78 48 72 L72 72 Q94 80 96 113" fill="#fff" stroke="#d8dce5" stroke-width="2"/><path d="M48 75 L60 88 L72 75 L79 113 L41 113Z" fill="#fff"/><path d="M56 83 L60 91 L64 83" fill="none" stroke="${deep}" stroke-width="2"/><path d="M47 77 Q37 84 30 100" fill="none" stroke="#f1c4a8" stroke-width="9" stroke-linecap="round"/><path d="M73 77 Q85 67 89 51" fill="none" stroke="#f1c4a8" stroke-width="9" stroke-linecap="round"/><path d="M85 51 Q85 41 94 38" fill="none" stroke="#f1c4a8" stroke-width="8" stroke-linecap="round"/><circle cx="96" cy="36" r="7" fill="#f1c4a8"/><path d="M85 34 L91 29 L97 34 L101 29 L105 36" fill="none" stroke="${deep}" stroke-width="3" stroke-linecap="round"/><rect x="88" y="18" width="22" height="7" rx="3" fill="#55515d"/><rect x="95" y="14" width="8" height="15" rx="2" fill="#55515d"/><path d="M38 45 Q31 13 60 13 Q88 13 82 49 Q77 65 60 68 Q42 65 38 45" fill="#f0c3a4"/><path d="M37 43 Q30 9 61 10 Q91 11 84 47 L77 35 Q68 31 59 25 Q51 37 39 39Z" fill="#59413d"/><path d="M39 39 Q27 29 34 18 Q38 12 44 15" fill="none" stroke="#59413d" stroke-width="8" stroke-linecap="round"/><circle cx="52" cy="46" r="2.2" fill="#493638"/><circle cx="68" cy="46" r="2.2" fill="#493638"/><path d="M55 56 Q60 60 66 55" fill="none" stroke="#a84d61" stroke-width="2" stroke-linecap="round"/><path d="M44 36 Q51 32 56 36 M64 36 Q70 32 76 36" fill="none" stroke="#59413d" stroke-width="2"/><path d="M46 67 Q60 74 74 67" fill="none" stroke="#f0c3a4" stroke-width="3"/><path d="M53 74 L60 82 L67 74" fill="none" stroke="${deep}" stroke-width="2"/><rect x="64" y="91" width="13" height="12" rx="2" fill="#fff" stroke="${deep}" stroke-width="1.5"/><path d="M70.5 93 V101 M67 97 H74" stroke="#df668b" stroke-width="1.6"/><path d="M29 95 Q20 88 19 76" fill="none" stroke="#f0c3a4" stroke-width="8" stroke-linecap="round"/><path d="M19 76 Q14 67 22 62" fill="none" stroke="#f0c3a4" stroke-width="8" stroke-linecap="round"/><rect x="8" y="53" width="23" height="7" rx="3" fill="#55515d"/><rect x="16" y="49" width="7" height="15" rx="2" fill="#55515d"/><path d="M50 17 L60 10 L70 17" fill="#fff" stroke="#c9d0dc" stroke-width="1.5"/><path d="M57 15 H63 M60 12 V18" stroke="#df668b" stroke-width="1.5"/><text x="96" y="87" font-size="16" font-weight="bold" fill="${deep}">${prop}</text></svg>`;
+}
+function instagramBlock(){return `<div class="instagram"><h3>トレーニング動画はこちら！</h3><p>おすすめトレーニングの動きを動画でチェックしてみよう！</p><a class="button" href="${insta}" target="_blank" rel="noopener noreferrer">Instagramで動画を見る ↗</a></div>`}
+function heroMarkup(i){let h=heroes[i];return `<div class="result-head"><div class="avatar" style="--avatar-bg:${h.color}">${nurseArt(i)}</div><div class="type-title">${h.name}</div><p class="hero-desc">${h.desc}</p></div><div class="panel result-block"><h3>注目したい筋肉</h3><p>${h.muscles}</p><h3 style="margin-top:22px">おすすめトレーニング</h3><ul class="training-list">${h.train.map(t=>`<li>${t}</li>`).join('')}</ul>${instagramBlock()}</div>`}
+function makeGrid(){$('heroGrid').innerHTML=heroes.map((h,i)=>`<button class="hero-card" type="button" data-hero="${i}"><div class="avatar" style="--avatar-bg:${h.color}">${nurseArt(i)}</div><strong>${h.name}</strong><span>詳しく見る →</span></button>`).join('');}
+function showDetail(i){currentHero=i;$('resultView').classList.add('hidden');$('quizView').classList.add('hidden');$('tieBreakView').classList.add('hidden');$('detailView').classList.remove('hidden');$('detailContent').innerHTML=`<div class="panel"><div class="detail-top"><div class="avatar" style="--avatar-bg:${heroes[i].color}">${nurseArt(i)}</div><div><div class="eyebrow">HERO PROFILE</div><h2 style="margin:0">${heroes[i].name}</h2><p class="hero-desc" style="margin:4px 0">${heroes[i].desc}</p></div></div></div>${heroMarkup(i)}`;history.replaceState(null,'','#hero-'+(i+1));window.scrollTo({top:0,behavior:'smooth'});}
+function showResult(i,bits,counts){
+ lastHero=i;$('quizView').classList.add('hidden');$('tieBreakView').classList.add('hidden');$('detailView').classList.add('hidden');$('resultView').classList.remove('hidden');
+ const axisLines=['A','B','C','D'].map(k=>`<li><strong>${k}：${labels[k][0]}</strong>は「${axes[k][bits[k]]}」を選択 <span class="small">（${counts[k][bits[k]]}項目）</span></li>`).join('');
+ $('resultContent').innerHTML=`<h2>あなたの診断結果は……</h2>${heroMarkup(i).replace('<div class="panel result-block">',`<div class="panel result-block"><h3>あなたの診断内訳</h3><ul class="axis-list">${axisLines}</ul><h3 style="margin-top:22px">`) }<div class="actions"><button class="secondary" id="shareResult">診断結果をコピー</button></div>`;
+ $('shareResult').addEventListener('click',async()=>{const h=heroes[i];const shareText=`私の診断結果は……\n\n🌟 ${h.name}！ 🌟\n\n${h.desc}\n\nあなたは何ヒーロー？\nぜひ診断してみてください！\n\n#看護師筋肉ヒーロー診断\n${location.href.split('#')[0]}`;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(shareText);}else{const ta=document.createElement('textarea');ta.value=shareText;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw new Error('copy failed');}alert('診断結果をコピーしました！\nInstagramやXの投稿画面に貼り付けて使ってください♪');}catch(e){alert('コピーできませんでした。お手数ですが、診断結果を選択してコピーしてください。');}});
+ makeGrid();history.replaceState(null,'','#result');window.scrollTo({top:0,behavior:'smooth'});
+}
+const tieChoiceTexts={
+ A:[
+  '高い位置の物品を取ったり、患者さんのケアで手を伸ばしたりすることが多い',
+  'ワゴンや物品を手前に引き寄せたり、ケア中に手元へ引いたりすることが多い'
+ ],
+ B:[
+  '物品や器具を押して位置を整えたり、患者さんの移動・介助で押す動作をしたりすることが多い',
+  'ワゴンや器具、ベッド周りの物を手前に引いたり、ケア中に引き寄せたりすることが多い'
+ ],
+ C:[
+  '低い位置の物品を扱ったり、物品を持ち上げたり、ベッドサイドでしゃがんだりすることが多い',
+  '病棟内を歩いて移動したり、立ち位置を変えたり、歩行・移乗をサポートしたりすることが多い'
+ ],
+ D:[
+  'ケア中に身体のバランスを保ち、患者さんの移動・介助で安定した姿勢を意識することが多い',
+  'ベッドサイドで身体の向きを変えたり、体位変換・移乗で姿勢や向きを調整したりすることが多い'
+ ]
+};
+function openTieBreak(){
+ $('quizView').classList.add('hidden');$('resultView').classList.add('hidden');$('detailView').classList.add('hidden');$('tieBreakView').classList.remove('hidden');
+ $('tieQuestions').innerHTML=tieAxes.map(k=>`<div class="tie-card"><h3>${k}：${labels[k][0]}（${pendingCounts[k][0]} 対 ${pendingCounts[k][1]} で同数）</h3><p class="small">普段の仕事で、より自分に近いと思うものを選んでください。</p>${[0,1].map(v=>`<label class="tie-choice"><input type="radio" name="tie-${k}" value="${v}"><span>${tieChoiceTexts[k][v]}</span></label>`).join('')}</div>`).join('');
+ $('finishTie').disabled=true;
+ $('tieQuestions').querySelectorAll('input[type="radio"]').forEach(r=>r.addEventListener('change',()=>{$('finishTie').disabled=!tieAxes.every(k=>$(`tieQuestions`).querySelector(`input[name="tie-${k}"]:checked`));}));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function calculateDiagnosis(){
+ pendingBits={};pendingCounts={};tieAxes=[];
+ ['A','B','C','D'].forEach(k=>{const vals=[...document.querySelectorAll(`#quizForm input[name="${k}"]`)];const c0=vals.filter(v=>v.checked&&v.value==='0').length;const c1=vals.filter(v=>v.checked&&v.value==='1').length;pendingCounts[k]=[c0,c1];if(c0===c1){tieAxes.push(k);pendingBits[k]=0;}else{pendingBits[k]=c0>c1?0:1;}});
+ if(tieAxes.length){openTieBreak();}else{const idx=pendingBits.A*8+pendingBits.B*4+pendingBits.C*2+pendingBits.D;showResult(idx,pendingBits,pendingCounts);}
+}
+$('diagnoseBtn').addEventListener('click',calculateDiagnosis);
+$('finishTie').addEventListener('click',()=>{tieAxes.forEach(k=>{const chosen=$(`tieQuestions`).querySelector(`input[name="tie-${k}"]:checked`);if(chosen)pendingBits[k]=Number(chosen.value);});const idx=pendingBits.A*8+pendingBits.B*4+pendingBits.C*2+pendingBits.D;showResult(idx,pendingBits,pendingCounts);});
+$('backFromTie').addEventListener('click',()=>{$('tieBreakView').classList.add('hidden');$('quizView').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('resetBtn').addEventListener('click',()=>{$('quizForm').reset();updateProgress();$('tieBreakView').classList.add('hidden');$('resultView').classList.add('hidden');$('detailView').classList.add('hidden');$('quizView').classList.remove('hidden');history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'smooth'});});
+$('backQuiz').addEventListener('click',()=>{$('resultView').classList.add('hidden');$('quizView').classList.remove('hidden');history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'smooth'});});
+$('backToResult').addEventListener('click',()=>{$('detailView').classList.add('hidden');$('resultView').classList.remove('hidden');history.replaceState(null,'','#result');window.scrollTo({top:0,behavior:'smooth'});});
+$('heroGrid').addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(b)showDetail(Number(b.dataset.hero));});
+updateProgress();
+</script>
+</body></html>
